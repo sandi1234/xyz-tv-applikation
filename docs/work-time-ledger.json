@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "project": "ceebos-tv",
+  "runs": [
+    {
+      "source": "WORK",
+      "sessionId": "01a06624-f197-7881-8d92-6276a0d3cf81",
+      "turnId": "01a06625-07c0-7c92-b877-b94841dd4794",
+      "durationMs": 121217,
+      "seconds": 121,
+      "completedAt": "2026-09-03T07:23:39.222Z",
+      "phase": "TV.Bootstrap",
+      "category": "ANALYSIS_AUDIT"
+    }
+  ],
+  "chatgpt": [],
+  "totals": {
+    "work": {
+      "count": 1,
+      "seconds": 121
+    },
+    "chatgpt": {
+      "count": 0,
+      "seconds": 0
+    },
+    "seconds": 121,
+    "categories": {
+      "IMPLEMENTATION": 0,
+      "ANALYSIS_AUDIT": 121,
+      "UI_POLISH": 0,
+      "VALIDATION_RELEASE": 0
+    },
+    "phases": {
+      "TV.Bootstrap": 121
+    }
+  }
+}

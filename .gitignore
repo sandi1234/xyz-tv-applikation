@@ -1,0 +1,26 @@
+# Secrets and local configuration (examples require review, never real values).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+# Local agent data, exports and generated artifacts.
+.codex/
+.tmp/
+node_modules/
+coverage/
+test-results/
+playwright-report/
+screenshots/
+*.log
+*.jsonl
+*.zip
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
+# Work-time transaction artifacts are local, never authority.
+docs/.work-time-ledger.*

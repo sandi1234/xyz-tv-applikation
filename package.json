@@ -1,0 +1,11 @@
+{
+  "name": "ceebos-tv-repository-tools",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "work-time": "node scripts/work-time.mjs",
+    "test": "node --test scripts/work-time.test.mjs",
+    "check": "node scripts/check-repository.mjs"
+  }
+}
