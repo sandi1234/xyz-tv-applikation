@@ -118,3 +118,109 @@ Brug den faktiske fase og én af `IMPLEMENTATION`, `ANALYSIS_AUDIT`, `UI_POLISH`
 `VALIDATION_RELEASE` efter hovedformål. Markøren klassificerer kun; den er aldrig
 duration-authority. Kvitteringer og generel chat uden konkret arbejde får ingen
 markør. Klassifikation arves aldrig fra en tidligere turn.
+
+## Evidence & Approval Reuse Gate — PROCESS.6
+
+Før planlægning, implementation, tests og godkendelsesspørgsmål skal Work ved
+nye og genoptagne opgaver vurdere relevant tidligere arbejde. Gælder alle spor,
+herunder GLOBAL, PLATFORM, PWA, TV, REALTIME, SUPPORT, SALES, SYSTEM og SECURITY,
+og ved sessionsskift. Søg efter funktion, symptom og kontrakt på tværs af spor,
+ikke kun fasenavn. Læs de få relevante journaler, sourcepins og resultatrapporter;
+ingen rutinemæssig gennemlæsning af hele historikken.
+
+Registrér kort vurderingen i eksisterende fasejournal/resultatrapport eller i
+Work-status ved enkel Type G uden repositoryændring. Angiv tidligere opgave,
+checkpoint, evidens og begrundelse for gyldighed. Vurdér officiel research,
+implementation/komponenter, fejlrettelser, tests/AC, Git/deployments, godkendelser,
+WCM/privat PowerShell, cloudressourcer, backup/recovery og erfaringer. Irrelevante
+områder markeres kort; lokal procesændring kræver ikke cloud- eller secretopslag.
+Kontrollér relevante eksisterende WCM-bindinger og den godkendte private procedure,
+før ejeren bedes indtaste credentials igen; eksponér ingen credentialværdier.
+
+| Evidensklasse | Beslutning |
+| --- | --- |
+| REUSED | Tidligere evidens gælder fortsat; referér kilde og checkpoint. |
+| DELTA | Genbrug baseline; kontrollér kun påvirket kode, kontrakt eller miljøforskel. |
+| NEW | Ingen dækkende tidligere evidens findes; angiv det konkrete hul. |
+| RETEST | Gentag en tidligere kontrol med konkret grund og reference. |
+
+Vurdér ændret kode, dependencies, miljø, konfiguration, sikkerhedspolitik og risiko.
+Nyt fasenavn, session eller commit-hash er ikke alene retestgrund. Lokal PASS er
+ikke hosted PASS; genbrug komponentbevis til at afgrænse manglende integration.
+Friske mutable forudsætninger kontrolleres ved handlingen, der kræver dem.
+Genkør ikke fuld preflight, suite eller build for en urelateret SHA/journalændring.
+
+| Godkendelsesklasse | Beslutning |
+| --- | --- |
+| REUSED | Dokumenteret gyldig godkendelse dækker den konkrete handling. |
+| EXTENSION | Kun nødvendig udvidelse af eksisterende scope forelægges. |
+| NEW | Handlingen er ikke dækket. |
+| MANDATORY | Platformbekræftelse eller personlig MFA skal stadig udføres. |
+| EXPIRED | Tilladelsen er udløbet; den autoriserer ikke ny udførelse. |
+
+Kontrollér opgave, branch, miljø, ressourcer, tilladte handlinger, budget/reserve
+og varighed. Brugte engangshandlinger eller lukkede adgangsvinduer genoplives ikke.
+Skeln udløbet testadgang fra stående snæver autorisation til original genskabelse;
+opgavens aktuelle begrænsninger har forrang. Forelæg kun nødvendig NEW/EXTENSION/
+MANDATORY med anbefaling og kort konsekvens. Samlede fasepakker, tidlig ejerhandling
+og løbende oprydning følger afsnit 1.2. Konkrete main/Production-checkpoints, MFA og
+obligatoriske handlingstidsbekræftelser bevares efter GIT_WORKFLOW.md.
+
+Eksisterende lokal release-preflight kræver registreret vurdering: markørerne
+`<!-- reuse-gate:FASE -->` og `<!-- /reuse-gate:FASE -->` omslutter
+`Checkpoint: <40-tegns SHA>`, `Environment: local|development|preview|production`
+og tabellen `Type | Område | Klasse | Reference/checkpoint | Begrundelse`.
+Mindst én EVIDENCE- og én APPROVAL-række kræves. Brug eksisterende journal,
+ikke nyt register. Kontrollér kun registreringen uden produktchecks med
+`node <verificeret-platform-checkout>/scripts/release-local-preflight.mjs --reuse-review <absolut-eksisterende-faserapport> --phase FASE --review-only`.
+Uden `--review-only` køres også eksisterende CI-paritetskontrol. Manglende
+vurdering afvises. Baseline-checkpointet beskriver vurderet kilde; ny HEAD
+kræver kun opdatering af faktisk påvirkede rækker.
+
+Dette er automatisk strukturkontrol ved faktisk scriptkørsel. Den attesterer ikke
+evidensens sandhed, godkendelsens gyldighed, budget, WCM- eller cloudstatus og
+giver ingen adgang. Den opsnapper ikke alle agenthandlinger/værktøjer. Den
+manuelle obligatoriske gate gælder alle spor; scriptet hjælper ved lokal
+preflight. Ingen ny database, dependency eller godkendelsessystem.
+
+## Fælles Ceebos-regler – PROCESS.6.2
+
+Brug Platformens eksisterende AGENTS.md og docs/GIT_WORKFLOW.md som fælles
+arbejds- og Git-reference. Find den aktive Platform-checkout med `git worktree list`
+fra `xyz-v2` og verificér branch, arbejde og checkpoint. Lokal dokumentation
+ejer dette repositorys runtime-, miljø- og valideringskrav. Et tværgående
+mandat gælder kun de udtrykkeligt omfattede repositories og handlinger.
+
+Vælg seneste verificerede evidens for samme funktion og miljø frem for ældre
+status. Åbn den konkrete reference, kontrollér checkpoint, omfang, resultat og
+relevante ændringer, og registrér vurderingen i den eksisterende projektjournal
+eller faserapport. Et indeks, en plan eller et grønt lokalt resultat alene
+kvalificerer ikke en hosted integration. Genåbn kun en afsluttet opgave ved
+en dokumenteret ændring, afvigelse eller et konkret evidenshul. Brug det
+eksisterende preflight-script i review-only til at kontrollere registreringen.
+Platformens CI-/Prisma-paritet køres kun for relevante Platform-releases.
+
+Brug allerede installerede Work/Codex Skills og læs fælles projektskills fra
+den verificerede Platform-checkouts `.agents/skills/`: webvalidering, Vercel
+CLI, providers og databasedrift efter behov. Browserarbejde og mail kan bruge
+de eksisterende Work-installationer. En projekt-skill kan læses fra Platform
+også ved arbejde i PWA eller TV. Installer eller kopier den ikke pr. repo.
+Genbrug versionspassende research og officielle kilder for ændret
+leverandøradfærd. Kontrollér de delte renderer-/devicekontrakter og brug
+repositoryets faktiske lockfil, CI-runtime og Android-wrapper. Forskellige
+værktøjspins ændres kun ved konkret kompatibilitetsbehov.
+
+Kontrollér gyldig tidligere godkendelse, før brugeren spørges. Afgræns en
+fasepakke til branch, miljø, ressourcer, handlinger, budget, tid og oprydning.
+Genbrug den inden for scope, også ved nye korrigerende commits. Verificér
+remote og build-effekt før push. `main`, Production og distributionsændringer
+følger konkret godkendelse, repositoryets Git-regler og platformens krav.
+Udpeg hver kundevendt destination ud fra den aktive deploymentbinding.
+
+Genbrug Work-browser og eksisterende godkendte private WCM-/PowerShell-
+procedurer. Brugeren varetager personlig MFA og private handlinger. Hold
+Development/Preview og Production adskilt for database, credentials, env og
+builds. Klienter får ingen Platform-databasecredentials. Luk midlertidige
+adgange straks efter brug, og verificér genskabelse. Angiv i resultatet
+faktiske checkpoints, udførte og genbrugte checks, resterende blokeringer,
+omkostning og registreret afsluttet Work Time uden secrets.
