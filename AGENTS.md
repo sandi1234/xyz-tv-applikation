@@ -166,7 +166,31 @@ MANDATORY med anbefaling og kort konsekvens. Samlede fasepakker, tidlig ejerhand
 og løbende oprydning følger afsnit 1.2. Konkrete main/Production-checkpoints, MFA og
 obligatoriske handlingstidsbekræftelser bevares efter GIT_WORKFLOW.md.
 
-### Fælles automatisk evidenskontrol — PROCESS.6.3
+### Fælles evidenskontrol og normal fasevedligeholdelse — PROCESS.6.3–6.4
+
+- Før arbejdet: brug fælles preflight med --find <scope eller søgeord> til at
+  finde eksisterende resultater, løsninger, beslutninger og godkendelser.
+  Kør den almindelige scope- og miljøkontrol før nye tests/builds.
+  Afgræns arbejdet til det uafklarede delta.
+- Under arbejdet: registrér modtagne godkendelser fra den oprindelige
+  reference i det eksisterende katalog. Angiv scope, budget, tidsvindue
+  og eventuelle bekræftelser. Genbrug godkendte miljøer, Skills, syntetiske
+  data og eksisterende tests. Luk adgange og markér brugte eller afsluttede
+  engangstilladelser med det samme.
+- Ved faseclosure: registrér nye verificerede resultater, relevante
+  checkpoints/afhængigheder og kendte løsninger, restforhold og beslutninger.
+  Kør samme preflight med --catalog-check --phase <FASE> og versionsregistrér
+  de relevante oplysninger efter Git-reglerne. Brug eksisterende journal og
+  fasearkiv. Opret ingen særskilt dokumentationsfase.
+
+En gengivet historisk PASS med uafklaret dækning er søgbar og kræver
+målrettet vurdering før automatisk genbrug. OPEN eller PARTIAL kvalificerer
+kun den dokumenterede rest. Brug samme scope, miljø og kontekst, så en
+senere verificeret observation erstatter tidligere status korrekt.
+Stående beslutninger har kilde og omfang. Historiske eller lukkede
+godkendelser kan ikke bruges til en ny handling.
+
+Fra TV køres samme Platform-entry point med absolut checkout-sti.
 
 Inden en ny test, build eller deployment køres Platformens fælles preflight
 fra det aktive checkout. Udfyld genbrugsgaten med Context: <runtimekontekst>
