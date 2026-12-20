@@ -166,22 +166,41 @@ MANDATORY med anbefaling og kort konsekvens. Samlede fasepakker, tidlig ejerhand
 og løbende oprydning følger afsnit 1.2. Konkrete main/Production-checkpoints, MFA og
 obligatoriske handlingstidsbekræftelser bevares efter GIT_WORKFLOW.md.
 
-Eksisterende lokal release-preflight kræver registreret vurdering: markørerne
-`<!-- reuse-gate:FASE -->` og `<!-- /reuse-gate:FASE -->` omslutter
-`Checkpoint: <40-tegns SHA>`, `Environment: local|development|preview|production`
-og tabellen `Type | Område | Klasse | Reference/checkpoint | Begrundelse`.
-Mindst én EVIDENCE- og én APPROVAL-række kræves. Brug eksisterende journal,
-ikke nyt register. Kontrollér kun registreringen uden produktchecks med
-`node <verificeret-platform-checkout>/scripts/release-local-preflight.mjs --reuse-review <absolut-eksisterende-faserapport> --phase FASE --review-only`.
-Uden `--review-only` køres også eksisterende CI-paritetskontrol. Manglende
-vurdering afvises. Baseline-checkpointet beskriver vurderet kilde; ny HEAD
-kræver kun opdatering af faktisk påvirkede rækker.
+### Fælles automatisk evidenskontrol — PROCESS.6.3
 
-Dette er automatisk strukturkontrol ved faktisk scriptkørsel. Den attesterer ikke
-evidensens sandhed, godkendelsens gyldighed, budget, WCM- eller cloudstatus og
-giver ingen adgang. Den opsnapper ikke alle agenthandlinger/værktøjer. Den
-manuelle obligatoriske gate gælder alle spor; scriptet hjælper ved lokal
-preflight. Ingen ny database, dependency eller godkendelsessystem.
+Inden en ny test, build eller deployment køres Platformens fælles preflight
+fra det aktive checkout. Udfyld genbrugsgaten med Context: <runtimekontekst>
+og eksakte evidence:<scope> eller approval:<id>-referencer i den eksisterende
+journal. Samme funktion skal have samme scope på tværs af Work-spor. Brug
+seneste verificerede receipt for det konkrete miljø og den godkendte kontekst.
+
+Preflight kontrollerer ZIP-checksum, manifest og JSON-assertions, og sammenligner
+listede afhængigheder med målecheckpointet i de verificerede checkouts. En ny
+SHA, journal- eller urelateret filændring er ikke i sig selv et delta. En aktiv
+mismatch giver review, relevante ændrede stier giver DELTA, og planlagt NEW
+eller RETEST med gyldig PASS for samme scope afvises. En dokumenteret fejl i
+seneste receipt kan give RETEST, medmindre en kvalificeret erstatning er angivet.
+Ved manglende eller tvetydig evidens vurderes kun det dokumenterede hul.
+
+Approval-rækker genbruger den eksisterende journal og bruger scope,
+miljø, branch, ressource, handling, vindue og aktuelt restbudget. Verificér
+fortsat brugerens oprindelige godkendelse, ekstern konfiguration,
+engangshandlinger, samlet forbrug og obligatoriske kontroltrin. Scriptet giver
+ingen tilladelse. Historiske markdown-rækker kan læses med --review-only
+--record-only. Den tilstand kvalificerer ingen ny handling.
+
+FINAL.1.1 bruger evidence:final11.screen-iframe i preview med konteksten
+protected-staging. Se [seneste status i Platformens projektjournal](https://github.com/sandi1234/xyz-v2/blob/rebuild/docs/PROJECT_JOURNAL.md).
+Den tidligere kanoniske Preview-vej og den lokale 503-prøve har hver deres
+afgrænsede kontekst. Uden nyt konkret delta gentages ingen hosted prøve.
+
+TV kalder Platformens autoritative script direkte.
+
+    node <Platform-checkout>/scripts/release-local-preflight.mjs --reuse-review <journal.md> --phase <FASE> --review-only
+
+Angiv --evidence-dir <mappe> ved anden ZIP-placering og --pwa-checkout eller
+--tv-checkout når scope peger på disse checkouts. Brug eksisterende Python og
+Node. Ved release uden --review-only køres også Platformens CI-paritet.
 
 ## Fælles Ceebos-regler – PROCESS.6.2
 
