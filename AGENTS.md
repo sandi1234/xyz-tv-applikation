@@ -28,16 +28,10 @@ Hvis brugeren udtrykkeligt forbyder alle writes, respekteres det: kør eventuelt
 skrivninger, rapportér årsagen, og gæt aldrig tid. Manglende duration eller
 usikker klassifikation er en synlig udeladelse, ikke tilladelse til at estimere.
 
-Dokumentationshierarki:
-
-1. `AGENTS.md`: arbejdsproces, sikkerhed og stopregler.
-2. [TV_PROJECT_GUIDE.md](docs/TV_PROJECT_GUIDE.md): mål, grænser og aktuel fase.
-3. Fasespecifikke dokumenter: evidens, scope og godkendte beslutninger.
-4. Closure og [TV_PHASE_HISTORY.md](docs/TV_PHASE_HISTORY.md): resultat/historik.
-
-Repository source er authority for faktisk implementation. Dokumentation må
-ikke fremstille planer som implementeret adfærd. Dokumentér regler ét sted og
-henvis dertil fra sekundære dokumenter.
+[TV_PROJECT_GUIDE.md](docs/TV_PROJECT_GUIDE.md) ejer TV-mål, grænser og aktuel fase;
+fasedokumenter ejer scope og evidens; [TV_PHASE_HISTORY.md](docs/TV_PHASE_HISTORY.md)
+ejer historiske resultater. Kildekode afgør faktisk adfærd, ikke planer.
+Fælles arbejds-, Git-, test- og browserregler følger fasestartens Platform-authority.
 
 ## Repositorygrænser
 
@@ -71,23 +65,20 @@ analyse → current architecture/root cause → muligheder → anbefaling
 → closure report
 ```
 
-Klassificér opgaven: A analyse, B bugfix, C funktion/tooling, D refaktorering,
-E dokumentation eller F arkitektur. Analyse giver ikke i sig selv tilladelse
-til implementation. Root cause går før symptomfix; adskil kodefejl fra miljø,
-cache, eksisterende fejl og manglende evidens. Ingen frameworkbeslutning før
-TV.0. Ingen nye vendors/services/dependencies uden konkret teknisk grund og
-godkendt scope. Foretræk eksisterende Ceebos-stack og authorities.
+Brug opgavetyperne A–F fra Platformens AGENTS.md; TV's Work Time-klassifikation
+nedenfor er særskilt. Analyse giver ikke implementationstilladelse. Ingen
+frameworkbeslutning før TV.0; foretræk Ceebos-stacken. Nye vendors, services
+og dependencies kræver konkret teknisk grund og godkendt scope.
 
-Kontrollér Git-status og diff før og efter ændringer. Bevar brugerændringer.
-Ingen oprydning, destruktive Git-operationer eller scopeudvidelse uden mandat.
-Commit kun opgavens ændringer; push kun efter eksplicit anmodning. Stop ved
-uklare authorities, nødvendige nye produktvalg, manglende adgang, uventede
-overlappende ændringer eller en fases absolutte stopbetingelse. Efter closure
-afventes næste instruktion; næste fase startes ikke automatisk.
+Følg fælles GIT_WORKFLOW.md for status, diff, ejerskab, sikkerhed og commit.
+TV-push kræver eksplicit anmodning; ingen destruktiv Git-handling eller
+filoprydning uden mandat. Stop den berørte handling ved uklar
+authority, nyt produktvalg, manglende adgang eller overlappende ændringer;
+respekter absolutte fase-stopbetingelser. Afvent næste instruktion efter closure.
 
 ## Validering
 
-- Dokumentation: links, authority-konflikter, korrekt status og `git diff --check`.
+- Fælles testvalg, dokumentationskontrol og scope følger Platformens TESTING.md.
 - Tooling/Work Time: `npm test`, `npm run check`, CLI help/standard, relevante
   filterkommandoer, auto-accumulation, dry-run og idempotency-fixtures.
 - Senere app/API/security: fokuserede unit-/integrationstests, stackens type-
@@ -97,26 +88,25 @@ afventes næste instruktion; næste fase startes ikke automatisk.
   konsol-/logkontrol, fjernbetjening/fokus, app-/TV-restart, netværksudfald,
   stale/cache/recovery og revocation på målplatforme. Notér hardware, OS,
   appversion og resultat. Browservalidering alene beviser ikke TV-kompatibilitet.
-- Kør ikke hele E2E-suiter uden tilladelse. Manglende device-adgang skal fremgå
-  som ikke valideret, aldrig som PASS. Ingen app-build i TV.Setup.
+- Kør ikke hele E2E-suiter uden tilladelse. Manglende device-adgang er ikke
+  valideret, aldrig PASS. Ingen app-build i TV.Setup.
 
 ## Secrets og filer
 
 UTF-8 uden BOM, LF, afsluttende newline, to mellemrum; se `.editorconfig` og
-`.gitattributes`. Ingen `.env` i Git, providercredentials i docs, devicecredentials
-i tests eller secretværdier i closure. Tests bruger kun syntetiske data.
-Logs, sessions, screenshots, exports, binære apppakker og transaction-artifacts
-holdes ude af Git. Ingen rå prompts eller samtalesvar kopieres til ledgeren.
-Sikkerhedsvurdering skal dække least privilege, tenant isolation, bounded input,
-tokenbeskyttelse, revocation og sikker observability, når relevant.
+`.gitattributes`. Følg fælles GIT_WORKFLOW.md for private data og commit-scope.
+TV-specifikt: kun syntetiske testdata; ingen devicecredentials i tests. Logs,
+sessions, screenshots, exports, binære apppakker og transaction-artifacts
+holdes ude af Git. Ingen rå prompts/svar i ledgeren.
+Sikkerhedsvurdering dækker relevant least privilege, tenant isolation, bounded
+input, tokenbeskyttelse, revocation og sikker observability.
 
 ## Closure
 
-Start med Opgavetype. Rapportér scope, authority/evidens, root cause når
-relevant, filer/ændringer, tests og manuel validering, Security assessment,
-begrænsninger, eksisterende fejl, Git-status, commit/push, readiness og næste
-godkendelsespunkt. Brug præcise PASS/FAIL/ikke udført, aldrig estimeret succes.
-Opdatér det kompakte faseindeks uden at duplikere hele closure.
+Følg fælles closure i AGENTS.md og GIT_WORKFLOW.md; medtag TV's relevante
+security assessment, manuel device-validering, readiness, Git-status og
+næste godkendelsespunkt. Angiv PASS/FAIL/ikke udført præcist. Opdatér det
+kompakte faseindeks uden at kopiere rapporten.
 
 Afslut hver konkret TV-opgaves svar med en enkelt klassifikationslinje før en
 eventuel krævet successmarkør, fx:
